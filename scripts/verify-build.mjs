@@ -11,6 +11,12 @@ assert(html.includes(`href="${base}study/"`), '首页缺少 3D 书房入口或�
 const mainContent = (document) => document.match(/<main id="main"[^>]*>([\s\S]*?)<\/main>/)?.[1];
 assert(mainContent(html), '首页主要内容不存在');
 assert.equal(mainContent(studyHtml), mainContent(html), '3D 书房与原站的主要内容不一致');
+const novelLink = 'https://mrleilove.github.io/article-library-site/novel/';
+const novelCard = mainContent(html).match(/<a\b[^>]*class="novel-book-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
+assert(novelCard?.includes(`href="${novelLink}"`), '文字区缺少小说目录的阅读入口');
+assert(novelCard.includes('我手握GPT6，你拿什么跟我玩'), '小说书名无效');
+assert(novelCard.includes('100 章完结'), '小说卡片缺少完结章节数');
+assert(/<img\b[^>]*src="[^\"]+\.webp"/.test(novelCard), '小说卡片缺少 WebP 封面');
 const decode = (value) =>
   value
     .replace(/&quot;/g, '"')

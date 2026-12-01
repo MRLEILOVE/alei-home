@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../assets/gpt6-novel-cover.png';
+import { profile } from '../data/site';
+---
+
+<a
+  class="novel-book-link"
+  href={`${profile.library}novel/`}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <Image
+    src={cover}
+    alt=""
+    class="novel-book-cover"
+    width={384}
+    widths={[192, 288, 384]}
+    sizes="(max-width: 600px) 108px, 144px"
+    format="webp"
+    quality={88}
+    loading="lazy"
+  />
+  <div class="novel-book-copy">
+    <p class="novel-book-status">小说 · 100 章完结</p>
+    <h3>我手握GPT6，你拿什么跟我玩</h3>
+    <p>回到 1999 年的深圳，阿雷带着一台未来的电脑，接下了第一份急单。</p>
+    <span class="novel-read">阅读小说 <span aria-hidden="true">↗</span></span>
+  </div>
+</a>
+
+<style>
+  .novel-book-link {
+    display: grid;
+    grid-template-columns: clamp(88px, 18vw, 144px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(14px, 3vw, 29px);
+    margin-top: 30px;
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--wash) 36%, transparent);
+  }
+  .novel-book-link:hover,
+  .novel-book-link:focus-visible {
+    border-color: var(--accent);
+  }
+  .novel-book-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 3px 5px 10px #302f2726;
+  }
+  .novel-book-status,
+  .novel-read {
+    color: var(--accent);
+    font-size: 11px;
+  }
+  .novel-book-copy h3 {
+    margin: 8px 0;
+    font: 600 clamp(17px, 3vw, 25px)/1.45 var(--serif);
+  }
+  .novel-book-copy p:not(.novel-book-status) {
+    max-width: 23em;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .novel-read {
+    display: inline-block;
+    margin-top: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+</style>
