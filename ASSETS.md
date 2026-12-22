@@ -49,3 +49,18 @@ Input images:
 
 保持柔和可爱的蜡笔/油画棒颗粒质感、黑色轮廓、温暖浅肤色。仅一个人物，完整头发和双脚不裁切。背景继续使用真正透明alpha，不画任何背景色、棋盘格、灰色光晕或投影。不添加场景、文字、额外道具或其他人物。
 ```
+
+
+## 2026 年终手记
+
+- `src/assets/year-2026/night.png` 由内置 imagegen 参考小站原有的 `src/assets/alei-mascot.png` 创作，标题和星星用独立的网页文字及 SVG 叠加。
+- `src/assets/year-2026/winter.jpg` 沿用阿雷已发布的《深圳的冬天》配图。两本百章作品复用小站现有封面。
+- 手写标题使用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的 WOFF2 字符子集，许可见 `public/licenses/ma-shan-zheng.txt`。八音盒由页面的 Web Audio 脚本合成，无外部音频。
+
+封面生成提示词
+
+```text
+Use case: illustration-story. Generate one gorgeous very WIDE full bleed 2:1 landscape illustration for the cover of a Chinese developer's personal year-in-review. No typography anywhere. Use the reference solely for the character design of A-Lei (same cute original chibi face with rosy cheeks, fluffy messy short black hair, black T-shirt, black trousers, black sneakers, black digital watch), adapting the pose. Painterly storybook illustration, luscious textured colored pencils, gouache and chalk grain on dark blue paper, charming confident imperfect hand drawn details. Magical cozy and graphic, deep saturated midnight ultramarine and ink indigo skies contrasting warm buttery golden light, light blue periwinkle cloud highlights. Not photographic. A stunning cinematic sky full of possibility.
+
+COMPOSITION IS ESSENTIAL: the LEFT 46% must be peaceful wide negative space of rich dark ink-blue night sky with subtle paper grain, few tiny scattered luminous stars, with no foreground objects there as room for a web title that will be added later. The hero is entirely on the RIGHT half, large, readable and very charming. At x=73%, y=47% a smiling chibi A-Lei sits cross legged in three quarter view facing LEFT working happily on a weathered silver laptop on his knees with a tiny golden five point star sticker. His hair, round blushing face and clothes catch warm light from the laptop. His whole body clearly readable, anchored on a fluffy luminous periwinkle and cream cumulus cloud floating high above the city. On the cloud to his right, a short stack of colorful real books, a steaming yellow mug, a tiny potted leafy plant and an adorable orange tabby cat curled asleep against his side. Cloud occupies right half, figure head at about 24% canvas height, feet at 72%. In sky above him toward upper right a slender luminous golden crescent moon, hand-drawn little twinkle stars, a little folded white paper airplane swooping away with one playful looping dotted line near the moon. Along the BOTTOM EDGE only, a continuous delicate panoramic silhouette of faraway Shenzhen city skyline with twinkling orange and gold lights peeks through rolling clouds, a tall thin skyscraper on far right. Distant skyline barely above bottom edge on the left. Rich layers of depth. Top 12% calm for navigation. The image should feel like an exquisitely illustrated children's book cover, NOT a mockup. No letters, no words, no numbers, no UI, no frame or border, no watermark.
+```

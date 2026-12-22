@@ -1,0 +1,477 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { profile } from '../data/site';
+import sky from '../assets/year-2026/night.png';
+import winter from '../assets/year-2026/winter.jpg';
+import journal from '../assets/journal-cover-art-v1.png';
+import novel from '../assets/gpt6-novel-cover.png';
+import '../styles/year-2026.css';
+
+const cover = await getImage({ src: sky, format: 'webp', quality: 89 });
+const url = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const shareImage = Astro.site && new URL(cover.src, Astro.site);
+const months = [
+  [
+    17,
+    '一月',
+    '给马年做一支 MV',
+    '年初在写新春活动。别人忙着挑拜年用的歌，我在想，怎样才能把一首歌变成一支拜年 MV。',
+  ],
+  [
+    57,
+    '二月',
+    '一首找不到的歌',
+    '改了歌曲不存在时的提示，也修了评论的处理逻辑。用户只看得到一句话，写这句话的人得先弄清楚到底出了什么事。',
+  ],
+  [
+    15,
+    '三月',
+    '一笔钱，只记一次',
+    '给虚拟商品补齐支付信息，处理重复记录。写支付代码时，最喜欢的测试就是把同一条消息再发一遍。',
+  ],
+  [
+    17,
+    '四月',
+    '给未来的自己留句话',
+    '梳理支付回调，也给一批表字段补了注释。隔几个月再打开代码，最需要这几行字的人，多半就是我。',
+  ],
+  [
+    18,
+    '五月',
+    '听完一首歌，想再听一首',
+    '给手机网页补上了关注创作者的入口。偶然听到喜欢的声音，下次再找这个人，应该容易一点。',
+  ],
+  [
+    256,
+    '六月',
+    '球迷有了自己的歌',
+    '世界杯开踢，我也跟着凑了个热闹，做起了足球主题的创意写歌功能。这个月，足球和代码总算有了交集。',
+  ],
+  [
+    151,
+    '七月',
+    '把祝福装进音乐贺卡',
+    '做了音乐贺卡，又回头修了生成失败后的跳转。写功能时想的是收到贺卡的人，改问题时想的是那个没能把贺卡送出去的人。',
+  ],
+  [
+    345,
+    '八月',
+    '为了偷懒，认真改了两个插件',
+    '给提交信息插件补上了历史记录里的编辑入口，又把字段注释搬到查询结果的表头。这个月留下了全年最多的提交。',
+  ],
+  [
+    336,
+    '九月',
+    '工作写进日志，生活写进随笔',
+    '白天在做音乐，回头翻这个月的文章，记住的却是《深圳在下雨》《第十九张纸条》，还有《慢一点，才是人生风景》。',
+  ],
+  [
+    289,
+    '十月',
+    '把第一百章放上书架',
+    '《程序员的离谱职场日记》写到第一百章。我给它做了在线目录和有声版，终于可以把自己写下的笑话，当成通勤路上的节目听了。',
+  ],
+  [
+    194,
+    '十一月',
+    '连鼠标指针也没放过',
+    '本来只想换个指针。等我回过神来，已经做了十五种状态、三档尺寸，还得挨个看它们在不同屏幕上会不会变形。',
+  ],
+  [
+    148,
+    '十二月',
+    '又一次写下「完」',
+    '第二部百章故事上线了。我还写了《深圳的冬天》。一篇让时间回到 1999 年，另一篇停在高新园，等一场冷空气。',
+  ],
+] as const;
+const total = months.reduce((sum, [count]) => sum + count, 0);
+const peak = Math.max(...months.map(([count]) => count));
+const height = (count: number) => 14 + (72 * count) / peak;
+const points = months.map(([count], i) => `${(i + 0.5) * 100},${100 - height(count)}`).join(' ');
+const selected = 11;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081940" />
+    <title>阿雷的 2026 · 年终手记</title>
+    <meta
+      name="description"
+      content="我在深圳写代码，也写故事。从一首歌到两本百章作品，翻开阿雷的 2026 年终手记。"
+    />
+    <meta property="og:title" content="阿雷的 2026 · 年终手记" />
+    <meta property="og:description" content="这一年，留下 1,843 次提交，也写了两次「全书完」。" />
+    <meta property="og:type" content="article" />
+    {url && <link rel="canonical" href={url} />}
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={`${import.meta.env.BASE_URL}year-2026/hand.woff2`}
+      crossorigin
+    />
+  </head>
+  <body>
+    <header id="top">
+      <img
+        class="sky"
+        src={cover.src}
+        width={cover.attributes.width}
+        height={cover.attributes.height}
+        fetchpriority="high"
+        alt="深圳夜空下，阿雷抱着电脑坐在云上，脚边的小猫睡着了。"
+      />
+      <div class="mast">
+        <a class="brand hand" href={import.meta.env.BASE_URL}>
+          <svg viewBox="0 0 52 44" aria-hidden="true" width="44" height="38" fill="none">
+            <path
+              d="M3 14 48 3 32 39 23 25 14 33 15 21Z"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="m15 21 30-17-22 21-8 8"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+            />
+            <path
+              d="M1 31 8 26M5 39l5-4"
+              stroke="#ffd372"
+              stroke-linecap="round"
+              stroke-width="2.5"
+            />
+          </svg>
+          阿雷的小站
+        </a>
+        <nav aria-label="本页目录">
+          <a href="#footprints">代码足迹</a>
+          <a href="#works">年度作品</a>
+          <a href="#letter">写给明年</a>
+        </nav>
+        <button
+          type="button"
+          class="melody"
+          aria-pressed="false"
+          title="播放八音盒"
+          aria-label="播放八音盒"
+          hidden
+        >
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 18V6l11-3v13M9 10l11-3" />
+            <ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor" />
+            <ellipse cx="17" cy="16" rx="3" ry="2.5" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <div class="cover-copy">
+        <h1 class="hand" aria-label="阿雷的 2026 年终手记">
+          <span>阿雷的</span>
+          <svg class="year" viewBox="0 0 500 201" fill="none" aria-hidden="true">
+            <defs>
+              <filter id="pastel" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency=".46"
+                  numOctaves="3"
+                  result="grain"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="grain"
+                  scale="4.3"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+            <g filter="url(#pastel)" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke="currentColor" stroke-width="19">
+                <path d="M23 60C32 27 92 10 101 42Q113 75 16 154Q57 143 99 145" />
+                <path d="M179 26C132 30 103 150 156 151C208 152 236 13 179 26Z" />
+                <path d="M242 58C256 14 329 9 321 52Q317 81 233 148Q275 137 315 141" />
+                <path d="M416 25C385 27 331 102 353 134C379 169 439 105 411 79Q392 62 353 96" />
+              </g>
+              <path
+                stroke="var(--gold)"
+                stroke-width="6"
+                d="M17 185Q142 150 415 168Q240 161 143 188"
+              />
+              <path stroke="var(--gold)" stroke-width="3" d="M53 184Q225 151 428 171" />
+              <path
+                fill="var(--gold)"
+                d="M455 39q4 29 30 32-26 8-29 34-4-26-29-32 24-7 28-34m27-34q2 15 16 17-14 4-16 17-2-13-16-17 14-2 16-17"
+              />
+            </g>
+          </svg>
+        </h1>
+        <p>
+          这一年，我在深圳写代码，也写故事。
+          <br />
+          一不留神，写了两次「全书完」。
+        </p>
+        <a class="open" href="#footprints">
+          翻开年终手记
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            stroke="currentColor"
+            stroke-width="1.8"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 2v15M4 11l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main>
+      <section id="footprints" class="night" aria-labelledby="track-title">
+        <div class="width">
+          <h2 class="hand" id="track-title">
+            藏在提交记录里的十二个月
+          </h2>
+          <p class="lead">
+            <b>{total.toLocaleString('en-US')}</b> 次提交，散落在 <b>183</b> 天里。
+            <span>点亮一个月份，翻翻当月的手记。</span>
+          </p>
+          <div class="plot" role="group" aria-label="每月提交次数，选择月份阅读当月手记">
+            <svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+              <polyline
+                points={points}
+                fill="none"
+                stroke="#aac3f0"
+                stroke-width="1.6"
+                stroke-dasharray="4 5"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            {months.map(([count, name], i) => (
+              <button
+                type="button"
+                class="month"
+                style={`--at:${height(count)}%`}
+                aria-label={`${name}，${count} 次提交`}
+                aria-pressed={i === selected}
+                aria-controls={`story-${i}`}
+              >
+                <span class="dot">
+                  <span>{count}</span>
+                </span>
+                <span class="tick">{i + 1}月</span>
+              </button>
+            ))}
+          </div>
+          <div class="log">
+            <button type="button" aria-label="上个月" class="prev">
+              ‹
+            </button>
+            <div aria-live="polite" aria-atomic="true">
+              {months.map(([count, name, title, body], i) => (
+                <article id={`story-${i}`} hidden={i !== selected}>
+                  <small>
+                    {name} · {count} 次提交
+                  </small>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </article>
+              ))}
+            </div>
+            <button type="button" aria-label="下个月" class="next">
+              ›
+            </button>
+          </div>
+          <details class="math">
+            <summary>这些数字怎么算的？</summary>
+            <p>
+              选取 12 个工作和个人仓库的本地当前分支快照，按我的常用 Git
+              作者署名筛选，排除合并提交并按提交哈希去重。按北京时间的提交日期统计，范围为 2026 年 1
+              月 1 日至 12 月 22 日。数字只覆盖这次选取的仓库。
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section id="works" aria-labelledby="works-title">
+        <div class="width">
+          <h2 class="hand" id="works-title">
+            合上电脑前，<span>留下的几样作品</span>
+          </h2>
+          <article class="piece">
+            <div class="books">
+              <a
+                href={`${profile.library}journal/`}
+                class="journal"
+                aria-label="阅读《程序员的离谱职场日记》"
+              >
+                <Image src={journal} width={480} format="webp" alt="" />
+                <span class="hand">
+                  程序员的
+                  <br />
+                  离谱职场日记
+                </span>
+              </a>
+              <a
+                href={`${profile.library}novel/`}
+                class="novel"
+                aria-label="阅读《我手握GPT6，你拿什么跟我玩》"
+              >
+                <Image src={novel} width={372} format="webp" alt="" />
+              </a>
+            </div>
+            <div>
+              <h3 class="hand">两个故事，都写到了一百章</h3>
+              <p>
+                写《程序员的离谱职场日记》时，白天在处理需求，晚上把需求写成段子。十月写完第一百章，又给它配了有声版。
+              </p>
+              <p>
+                到了十二月，我干脆把故事里的自己送回 1999
+                年的深圳，手里还塞了台未来的电脑。结果刚穿越回去，就得接急单。看来换个年代也逃不掉。
+              </p>
+              <div class="links">
+                <a href={`${profile.library}journal/`}>读职场日记 ↗</a>
+                <a href={`${profile.library}novel/`}>读穿越小说 ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="piece essays">
+            <a
+              class="print"
+              href={`${profile.library}essays/winter-in-shenzhen/`}
+              aria-label="阅读《深圳的冬天》"
+            >
+              <Image
+                src={winter}
+                width={760}
+                format="webp"
+                alt="《深圳的冬天》随笔配图，高新园街头的夜色"
+              />
+            </a>
+            <div>
+              <h3 class="hand">把深圳写进天气里</h3>
+              <p>
+                九月那篇，父亲问国庆回不回家。我在手机上敲了几个字，「深圳在下雨」。十二月又写天气，这次站在高新园等冷空气，耳机里放着一首旧歌。
+              </p>
+              <p>两篇放在一起才发现，有些话，绕了很远，都让我写成了天气预报。</p>
+              <div class="links">
+                <a href={`${profile.library}essays/rain-in-shenzhen/`}>深圳在下雨 ↗</a>
+                <a href={`${profile.library}essays/winter-in-shenzhen/`}>深圳的冬天 ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="piece tools">
+            <div class="sample">
+              <div class="table-head">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span>writing.sql</span>
+              </div>
+              <table aria-label="数据库字段注释效果示例">
+                <thead>
+                  <tr>
+                    <th>
+                      title<em>作品名</em>
+                    </th>
+                    <th>
+                      chapters<em>章节数</em>
+                    </th>
+                    <th>
+                      status<em>状态</em>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>职场日记</td>
+                    <td>100</td>
+                    <td>完结</td>
+                  </tr>
+                  <tr>
+                    <td>穿越小说</td>
+                    <td>100</td>
+                    <td>完结</td>
+                  </tr>
+                </tbody>
+              </table>
+              <button type="button" class="toggle" aria-pressed="true">
+                显示字段注释<span aria-hidden="true"></span>
+              </button>
+            </div>
+            <div>
+              <h3 class="hand">想少点两下鼠标</h3>
+              <p>
+                查完数据，看到一列 <code>status</code>，还得切回表结构找注释。来回几次，我就写了个
+                IDEA 插件，把字段说明直接放在结果表头。
+              </p>
+              <p>
+                另一个插件 AI Git Commit 是在开源项目上接着改的。现在回头编辑历史提交时，也能让 AI
+                看着当时的改动，帮我起草说明。
+              </p>
+              <p class="aside hand">为了省几秒，倒是挺舍得花时间。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="letter" class="night" aria-labelledby="letter-title">
+        <div class="letter-copy">
+          <svg
+            width="90"
+            height="55"
+            viewBox="0 0 90 55"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 50Q41 49 28 33C18 18 0 48 53 33"
+              stroke-dasharray="4 5"
+              stroke-linecap="round"
+            />
+            <path d="M34 13 86 3 66 43 58 27 46 37 48 22Z M48 22 86 3 58 27 46 37" />
+          </svg>
+          <h2 class="hand" id="letter-title">
+            写给 2027 年的我
+          </h2>
+          <p>阿雷，明年再说「就改一点点」的时候，先想想那十五种鼠标指针。</p>
+          <p>
+            今年最让我高兴的，是终于能在自己的小站上，点开一本书，从第一章一直翻到第一百章。中途有好多次，新点子看起来都比接着写下一章有意思。好在我回来了。
+          </p>
+          <p>明年还想开新坑，就开吧。只是偶尔也记得，回来把上一章写完。</p>
+          <p>还有，家里再问哪天回去，先把日子告诉他们。深圳的天气，可以留到见面再聊。</p>
+          <p class="sign hand">
+            阿雷<small>2026 年 12 月 22 日 · 深圳</small>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href={import.meta.env.BASE_URL}>← 阿雷的小站</a>
+      <a href="#top">回到星空 ↑</a>
+    </footer>
+    <script>
+      import '../scripts/year-2026';
+    </script>
+  </body>
+</html>
